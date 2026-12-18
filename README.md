@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Request Management System
 
-## Getting Started
+A full-stack Request Management System built using Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- Create new requests.
+- View all requests.
+- Submit requests.
+- Approve or reject submitted requests.
+- Cancel draft or submitted requests.
+- Validate request data using Zod.
+- Enforce workflow transition rules.
+- Display request status and creation date.
+
+## Tech Stack
+
+- Next.js 16
+- TypeScript
+- React
+- Tailwind CSS
+- Zod
+- REST API
+- In-memory storage
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd prewise-assignment
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Request Workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Current Status | Action | New Status |
+|---|---|---|
+| Draft | Submit | Submitted |
+| Draft | Cancel | Cancelled |
+| Submitted | Approve | Approved |
+| Submitted | Reject | Rejected |
+| Submitted | Cancel | Cancelled |
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Create Request
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`POST /api/requests`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Creates a new request.
 
-## Deploy on Vercel
+Example:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "title": "Website Development Request",
+  "description": "We need a new company website."
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Get All Requests
+
+`GET /api/requests`
+
+Returns all available requests.
+
+### 3. Update Request Status
+
+`PATCH /api/requests/:id`
+
+Example:
+
+```json
+{
+  "status": "Submitted",
+  "role": "Creator"
+}
+```
+
+Supported status values:
+- Submitted
+- Approved
+- Rejected
+- Cancelled
+
+## Validation and Permissions
+
+- Title must contain at least 3 characters.
+- Description must contain at least 10 characters.
+- Creator can submit or cancel requests.
+- Reviewer can approve or reject submitted requests.
+- Invalid status transitions are rejected by the backend.
+
+**Demo limitation:** This assignment uses mock roles supplied by the client and does not implement real user authentication. Requests are stored in memory and reset when the server restarts.
+
+## Project Structure
+
+```text
+prewise-assignment/
+├── app/
+│   ├── api/
+│   │   └── requests/
+│   │       ├── [id]/
+│   │       │   └── route.ts
+│   │       └── route.ts
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+├── lib/
+│   ├── store.ts
+│   ├── validation.ts
+│   └── workflow.ts
+├── types/
+│   └── request.ts
+└── README.md
+```
+
+## Testing
+
+Run lint:
+
+```bash
+npm run lint
+```
+
+Run production build:
+
+```bash
+npm run build
+```
+
+---
+
+Developed as a Full Stack Engineer take-home assignment for Prewise Digital.
